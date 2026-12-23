@@ -1,0 +1,27 @@
+.vmodal {
+  position: fixed; inset: 0; z-index: 500; display: grid; place-items: center;
+  padding: clamp(.75rem, 3vw, 3rem);
+  background: rgba(2, 3, 8, .88); backdrop-filter: blur(14px);
+}
+.vmodal__dialog {
+  width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column;
+  background: var(--night); border: 1px solid var(--line-2);
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, .9), 0 0 0 1px rgba(42, 139, 255, .08);
+}
+.vmodal__head {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem; border-bottom: 1px solid var(--line);
+}
+.vmodal__cat { color: var(--orange-hot); font-size: .66rem; }
+.vmodal__title {
+  margin: .2rem 0 0; font-family: var(--f-display); font-weight: 600;
+  font-size: clamp(1rem, 2vw, 1.4rem); color: var(--white); text-transform: uppercase; letter-spacing: -.01em;
+}
+.vmodal__close {
+  display: grid; place-items: center; width: 46px; height: 46px; flex: none;
+  border: 1px solid var(--line-2); border-radius: 50%; color: var(--white);
+  transition: transform .5s var(--ease), background .3s, color .3s;
+}
+.vmodal__close:hover { transform: rotate(90deg); background: var(--white); color: var(--ink); }
+.vmodal__media { aspect-ratio: 16 / 9; max-height: calc(100vh - 220px); width: 100%; }
+.vmodal__summary { margin: 0; padding: 1rem 1.25rem 1.2rem; color: var(--silver-2); font-size: .95rem; }

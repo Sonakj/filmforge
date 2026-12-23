@@ -1,0 +1,33 @@
+.footer { position: relative; padding: clamp(4rem, 10vh, 7rem) 0 2rem; background: #020309; border-top: 1px solid var(--line); overflow: hidden; }
+.footer::before {
+  content: ''; position: absolute; left: 50%; top: 0; width: 70%; height: 1px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--blue), #fff, var(--orange), transparent);
+  box-shadow: 0 0 30px 2px rgba(255, 176, 86, .35);
+}
+.footer__top { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.footer__wordmark { width: min(900px, 80vw); height: auto; mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 8%, #000 88%, transparent);
+          mask-composite: intersect; }
+.footer__top-btn {
+  display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%;
+  border: 1px solid var(--line-2); color: var(--white); transition: background .3s, color .3s, border-color .3s;
+}
+.footer__top-btn:hover { background: var(--orange); color: #1a0b00; border-color: var(--orange); }
+
+.footer__cols { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr; gap: 2rem; margin-top: clamp(3rem, 7vw, 5rem); padding-top: 2.4rem; border-top: 1px solid var(--line); }
+.footer__h { margin: 0 0 1.1rem; color: var(--silver-3); font-size: .64rem; font-weight: 400; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.footer li a { color: var(--silver); transition: color .3s; display: inline-flex; align-items: center; gap: .3rem; }
+.footer li a:hover { color: var(--orange-hot); }
+.footer__person { font-family: var(--f-display); font-weight: 600; letter-spacing: .06em; color: var(--white); }
+.footer__enquire { color: var(--white) !important; }
+.footer__statement p { margin: 0; color: var(--silver-2); max-width: 26rem; }
+.footer__base { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 4rem; padding-top: 1.4rem; border-top: 1px solid var(--line); color: var(--silver-3); font-size: .62rem; }
+
+@media (max-width: 860px) {
+  .footer__cols { grid-template-columns: 1fr 1fr; }
+  .footer__statement { grid-column: 1 / -1; }
+  .footer__top-btn { width: 52px; height: 52px; flex: none; }
+}

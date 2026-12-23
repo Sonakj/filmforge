@@ -1,0 +1,38 @@
+.process { background: var(--night); }
+.process__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 7vw, 8rem); }
+.process__intro { position: sticky; top: 120px; align-self: start; }
+.process__lede { margin-top: 2rem; }
+
+.process__track { position: relative; list-style: none; margin: 0; padding: 0 0 0 3.4rem; }
+.process__rail { position: absolute; left: .6rem; top: .6rem; bottom: .6rem; width: 1px; background: var(--line-2); }
+.process__rail-fill {
+  position: absolute; inset: 0; transform-origin: top;
+  background: linear-gradient(180deg, var(--blue-hot), var(--blue) 40%, var(--orange));
+  box-shadow: 0 0 12px rgba(108, 192, 255, .5);
+}
+.step { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1.6rem; padding: 0 0 clamp(3rem, 8vh, 5.5rem); }
+.step:last-child { padding-bottom: 0; }
+.step__node {
+  position: absolute; left: calc(-3.4rem + .6rem - 6px); top: .55rem; width: 13px; height: 13px; border-radius: 50%;
+  background: var(--ink); border: 1px solid var(--silver-2);
+}
+.step__node::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 10px var(--orange); }
+.step__n {
+  font-family: var(--f-display); font-weight: 800; font-size: clamp(3rem, 7vw, 6.5rem); line-height: .85;
+  -webkit-text-stroke: 1px rgba(211, 218, 228, .4); color: transparent; letter-spacing: -.04em;
+}
+.step__title {
+  margin: .4rem 0 0; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2.2rem);
+  letter-spacing: .02em; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.step__text { margin: .7rem 0 0; color: var(--silver-2); max-width: 28rem; }
+
+@media (max-width: 960px) {
+  .process__grid { grid-template-columns: 1fr; }
+  .process__intro { position: static; }
+}
+@media (max-width: 520px) {
+  .step { grid-template-columns: 1fr; gap: .3rem; }
+  .process__track { padding-left: 2.6rem; }
+  .step__node { left: calc(-2.6rem + .6rem - 6px); }
+}

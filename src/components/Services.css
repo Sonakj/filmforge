@@ -1,0 +1,60 @@
+.services { background: var(--night); }
+.services::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 50% 40% at 0% 30%, rgba(42, 139, 255, .1), transparent),
+    radial-gradient(ellipse 40% 30% at 100% 90%, rgba(255, 122, 24, .08), transparent);
+}
+.services__head { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: end; margin-bottom: clamp(3rem, 6vw, 5.5rem); position: relative; }
+
+.services__body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); position: relative; }
+.services__monitor { position: sticky; top: 110px; align-self: start; }
+.services__screen { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; border: 1px solid var(--line-2); }
+.services__scene { position: absolute; inset: 0; }
+.services__screen-hud {
+  position: absolute; z-index: 4; left: 1.4rem; right: 1.4rem; top: 1.2rem;
+  display: flex; justify-content: space-between; font-size: .6rem; color: rgba(244, 247, 251, .8);
+}
+.services__live { display: inline-flex; align-items: center; gap: .4rem; }
+.services__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); animation: rec 1.4s steps(2) infinite; }
+.services__caption { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; padding-top: 1.1rem; }
+.services__caption-title { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; color: var(--white); font-size: .95rem; letter-spacing: .02em; }
+.services__tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.services__tags span { font-family: var(--f-mono); font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--silver-2); border: 1px solid var(--line); padding: .3rem .55rem; }
+
+.services__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); counter-reset: svc; }
+.svc { border-bottom: 1px solid var(--line); position: relative; }
+.svc::before {
+  content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--orange)); transform: scaleX(0); transform-origin: left;
+  transition: transform .7s var(--ease);
+}
+.svc.is-active::before { transform: scaleX(1); }
+.svc__link { display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.2rem; align-items: start; padding: 1.55rem 0; }
+.svc__num { color: var(--silver-3); padding-top: .45rem; transition: color .4s; }
+.svc__title {
+  display: block; font-family: var(--f-display); font-weight: 600; text-transform: uppercase;
+  font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -.01em; color: var(--silver-2);
+  transition: color .4s, transform .6s var(--ease);
+}
+.svc__text {
+  display: block; max-height: 0; overflow: hidden; opacity: 0;
+  color: var(--silver-2); font-size: .98rem; max-width: 34rem;
+  transition: max-height .6s var(--ease), opacity .4s, margin .6s var(--ease);
+}
+.svc.is-active .svc__text { max-height: 8rem; opacity: 1; margin-top: .7rem; transition: max-height .7s var(--ease), opacity .6s .1s, margin .6s var(--ease); }
+.svc.is-active .svc__num { color: var(--orange); }
+.svc.is-active .svc__title { color: var(--white); transform: translateX(.4rem); }
+.svc__arrow { color: var(--silver-3); margin-top: .3rem; transition: transform .5s var(--ease), color .4s; }
+.svc.is-active .svc__arrow { color: var(--orange); transform: rotate(45deg); }
+.svc__thumb { display: none; }
+
+@media (max-width: 960px) {
+  .services__head { grid-template-columns: 1fr; gap: 1.5rem; }
+  .services__body { grid-template-columns: 1fr; }
+  .services__monitor { display: none; }
+  .svc__link { grid-template-columns: 2.4rem 1fr; }
+  .svc__arrow { display: none; }
+  .svc__text { max-height: none; opacity: 1; margin-top: .6rem; }
+  .svc__thumb { display: block; grid-column: 2; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); margin-top: .4rem; }
+  .svc.is-active .svc__title { transform: none; }
+}

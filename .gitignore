@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Original logo artwork (not deployed; kept out of Git)
+brand-source/

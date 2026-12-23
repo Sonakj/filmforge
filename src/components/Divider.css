@@ -1,0 +1,4 @@
+.divider-tc { display: flex; align-items: center; gap: 1.2rem; }
+.divider-tc__line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--blue) 40%, var(--line-2)); transform-origin: left; }
+.divider-tc__line--r { background: linear-gradient(90deg, var(--line-2), var(--orange) 60%, transparent); transform-origin: right; }
+.divider-tc__code { font-family: var(--f-mono); font-size: .66rem; letter-spacing: .24em; color: var(--silver-3); white-space: nowrap; }

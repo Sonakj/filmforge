@@ -1,0 +1,30 @@
+.scene { width: 100%; height: 100%; display: block; }
+
+/* Scene motion idles (paused) until its host is hovered or marked live,
+   so dozens of artworks cost nothing while off-focus. */
+.scene * { animation-play-state: paused; }
+.is-live .scene *, .scene-host:hover .scene *, .scene-host:focus-within .scene * { animation-play-state: running; }
+
+.sc-twinkle { animation: sc-twinkle 2.4s ease-in-out infinite; }
+.sc-float { animation: sc-float 5s ease-in-out infinite; }
+.sc-spin { animation: sc-spin 18s linear infinite; }
+.sc-spin-rev { animation: sc-spin 24s linear infinite reverse; }
+.sc-spin-slow { animation: sc-spin 40s linear infinite; }
+.sc-sweep { animation: sc-sweep 4.5s ease-in-out infinite; }
+.sc-shimmer { animation: sc-shimmer 2.8s ease-in-out infinite; }
+.sc-streak { animation: sc-streak 2.2s linear infinite; }
+.sc-beam { animation: sc-beam 5s ease-in-out infinite; transform-origin: 50% 0; transform-box: fill-box; }
+.sc-strip { animation: sc-strip 3s linear infinite; }
+.sc-pulse { animation: sc-pulse 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.sc-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: sc-draw 4.5s var(--ease) infinite; }
+
+@keyframes sc-twinkle { 50% { opacity: .1; } }
+@keyframes sc-float { 50% { transform: translateY(-10px); } }
+@keyframes sc-spin { to { transform: rotate(360deg); } }
+@keyframes sc-sweep { 0%, 100% { transform: translateX(-80px); opacity: 0; } 50% { transform: translateX(80px); opacity: .45; } }
+@keyframes sc-shimmer { 50% { opacity: .25; transform: scaleX(.85); } }
+@keyframes sc-streak { from { transform: translateX(-40%); } to { transform: translateX(40%); } }
+@keyframes sc-beam { 50% { transform: rotate(5deg); opacity: .32; } }
+@keyframes sc-strip { to { transform: translateX(-32px); } }
+@keyframes sc-pulse { 50% { transform: scale(1.25); opacity: .65; } }
+@keyframes sc-draw { 0% { stroke-dashoffset: 0; } 8% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }

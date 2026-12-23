@@ -1,0 +1,36 @@
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor [role="button"], .has-cursor select, .has-cursor label { cursor: none; }
+.has-cursor input, .has-cursor textarea { cursor: text; }
+
+.cursor-dot, .cursor-ring {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; will-change: transform;
+}
+.cursor-dot {
+  width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: var(--orange); box-shadow: 0 0 12px var(--orange);
+  opacity: 0; transition: opacity .3s;
+}
+.cursor-dot.is-visible { opacity: 1; }
+.cursor-ring { width: 0; height: 0; opacity: 0; transition: opacity .3s; }
+.cursor-ring.is-visible { opacity: 1; }
+.cursor-ring::before {
+  content: ''; position: absolute; width: 38px; height: 38px; left: -19px; top: -19px;
+  border-radius: 50%; border: 1px solid rgba(211, 218, 228, .45);
+  transition: width .45s var(--ease), height .45s var(--ease), left .45s var(--ease), top .45s var(--ease),
+    background .3s, border-color .3s;
+}
+.cursor-ring.is-hover::before {
+  width: 64px; height: 64px; left: -32px; top: -32px;
+  border-color: var(--blue-hot); background: rgba(42, 139, 255, .08);
+}
+.cursor-ring.has-label::before {
+  width: 92px; height: 92px; left: -46px; top: -46px;
+  background: rgba(244, 247, 251, .95); border-color: transparent;
+}
+.cursor-ring.is-field::before { width: 10px; height: 10px; left: -5px; top: -5px; opacity: 0; }
+.cursor-ring.is-down::before { transform: scale(.85); }
+.cursor-ring span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  font-family: var(--f-mono); font-size: .62rem; font-weight: 700; letter-spacing: .16em;
+  color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .25s;
+}
+.cursor-ring.has-label span { opacity: 1; }

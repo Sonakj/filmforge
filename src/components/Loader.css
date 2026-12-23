@@ -1,0 +1,42 @@
+.loader { position: fixed; inset: 0; z-index: 800; display: grid; place-items: center; pointer-events: auto; }
+.loader.is-open { pointer-events: none; }
+.loader__bar { position: absolute; left: 0; right: 0; height: 50.5%; background: var(--ink); }
+.loader__bar--top { top: 0; border-bottom: 1px solid transparent; transition: border-color .3s; }
+.loader__bar--bottom { bottom: 0; border-top: 1px solid transparent; transition: border-color .3s; }
+.loader.is-open .loader__bar--top { border-bottom-color: rgba(42, 139, 255, .5); }
+.loader.is-open .loader__bar--bottom { border-top-color: rgba(255, 122, 24, .5); }
+
+.loader__leader { position: relative; width: min(46vmin, 300px); aspect-ratio: 1; display: grid; place-items: center; z-index: 2; }
+.loader__leader svg { position: absolute; inset: 0; overflow: visible; }
+.loader__ring { fill: none; stroke: rgba(211, 218, 228, .55); stroke-width: 1; }
+.loader__ring--in { stroke: rgba(211, 218, 228, .25); }
+.loader__cross { stroke: rgba(211, 218, 228, .18); stroke-width: 1; }
+.loader__sweep {
+  fill: none; stroke: rgba(42, 139, 255, .35); stroke-width: 88;
+  stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); transform-origin: center;
+  animation: loader-sweep .42s linear forwards;
+}
+@keyframes loader-sweep { to { stroke-dashoffset: 0; } }
+.loader__num {
+  position: relative; font-family: var(--f-display); font-weight: 700; font-size: min(20vmin, 120px);
+  line-height: 1; background: var(--metal); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.loader__logo { position: relative; z-index: 2; width: min(78vw, 760px); overflow: hidden; }
+.loader__logo img { width: 100%; height: auto; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%);
+          mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 58%, transparent 100%); }
+.loader__shine {
+  position: absolute; inset: 0; mix-blend-mode: overlay;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-120%); animation: loader-shine 1.6s .5s var(--ease) forwards;
+}
+@keyframes loader-shine { to { transform: translateX(120%); } }
+
+.loader__meta {
+  position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 1.6rem;
+  display: flex; justify-content: space-between; color: var(--silver-3); font-size: .62rem;
+  transition: opacity .4s;
+}
+.loader.is-open .loader__meta { opacity: 0; }
+@media (max-width: 560px) { .loader__meta span:last-child { display: none; } }
